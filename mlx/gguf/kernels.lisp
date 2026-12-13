@@ -68,7 +68,7 @@
           (bytes (cl-gpu:ptr cl-gpu:u8 :global)) (columns cl-gpu:i32) (rows cl-gpu:i32)
           (format cl-gpu:i32) (elements cl-gpu:i32) (block-bytes cl-gpu:i32))
        (gguf-dot out x bytes columns rows format elements block-bytes))
-     (cl-mlx/gpu:define-kernel ,wrapper (cl-gpu:find-kernel ',raw)
+     (cl-gpu/mlx/gpu:define-kernel ,wrapper (cl-gpu:find-kernel ',raw)
          (x bytes columns rows format elements block-bytes)
        :outputs ((out (list (first (mx:shape x)) rows)))
        :grid (list (* 32 rows) (first (mx:shape x))) :group 32
@@ -88,7 +88,7 @@
              (base (* (+ (* (aref tokens (/ i columns)) (/ columns elements)) (/ column elements)) block-bytes)))
         (setf (aref out i) (gguf-element bytes base (mod column elements) format))))))
 
-(cl-mlx/gpu:define-kernel gguf-gather (cl-gpu:find-kernel 'gguf-gather-raw)
+(cl-gpu/mlx/gpu:define-kernel gguf-gather (cl-gpu:find-kernel 'gguf-gather-raw)
     (bytes tokens columns count format elements block-bytes)
   :outputs ((out (list count columns))) :grid (* count columns) :group 32
   :templates ((format format) (elements elements) (block-bytes block-bytes)))

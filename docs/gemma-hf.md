@@ -75,8 +75,8 @@ The manifest pins inputs, outputs, reference packages and generator source. `--c
 
 | Boundary | Tracker |
 |---|---|
-| Other HF SentencePiece pipelines, Unigram and original `.model` loading | [#75](https://github.com/communal-software/cl-inference/issues/75) |
+| Other HF SentencePiece pipelines, Unigram and original `.model` loading | [#75](https://github.com/takeiteasy/cl-inference/issues/75) |
 | Gemma affine quantization and other model sizes/modalities | Outside the verified routes |
-| Full-prefix local attention and full-capacity caches | [#70](https://github.com/communal-software/cl-inference/issues/70) |
+| Full-prefix local attention and full-capacity caches | [#70](https://github.com/takeiteasy/cl-inference/issues/70) |
 
 [^artifact]: `google/gemma-3-270m-it`, revision `ac82b4e820549b854eebf28ce6dedaf9fdfa17b3`. `tools/gemma-hf-manifest.json` pins SHA256 hashes. Reference-only dependencies are PyTorch 2.10.0, Transformers 5.5.0 and Tokenizers 0.22.2; inference has no Python runtime dependency. Weight storage is approximately 536 MB; the independent F32 model requires additional memory.

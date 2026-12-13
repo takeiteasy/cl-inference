@@ -47,9 +47,9 @@ Offline fixtures and the pinned real artifact compare exact IDs, decoding and st
 
 | Boundary | Tracker |
 |---|---|
-| Other HF SentencePiece pipelines, Unigram and original `.model` files | [#75](https://github.com/communal-software/cl-inference/issues/75) |
+| Other HF SentencePiece pipelines, Unigram and original `.model` files | [#75](https://github.com/takeiteasy/cl-inference/issues/75) |
 | TinyLlama's bundled chat template and other unpinned template variants | [Template limitations](chat-families.md#limitations) |
-| Automatic EOS insertion | [#65](https://github.com/communal-software/cl-inference/issues/65) |
+| Automatic EOS insertion | [#65](https://github.com/takeiteasy/cl-inference/issues/65) |
 
 Paired inputs and arbitrary HF pipeline interpretation are outside this reader's coverage.
 

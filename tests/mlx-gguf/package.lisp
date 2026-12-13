@@ -1,8 +1,8 @@
 (defpackage #:cl-inference/mlx-gguf/tests
   (:use #:cl #:fiveam)
   (:local-nicknames (#:local #:cl-inference/local) (#:mlx #:cl-inference/mlx)
-                    (#:mx #:cl-mlx) (#:ct #:cl-tensor) (#:ci #:cl-inference)
-                    (#:f #:cl-inference/local/tests) (#:bridge #:cl-mlx/gpu))
+                    (#:mx #:cl-gpu/mlx) (#:ct #:cl-tensor) (#:ci #:cl-inference)
+                    (#:f #:cl-inference/local/tests) (#:bridge #:cl-gpu/mlx/gpu))
   (:export #:run-tests #:run-acceptance))
 (in-package #:cl-inference/mlx-gguf/tests)
 (def-suite :cl-inference/mlx-gguf)

@@ -62,4 +62,4 @@ Subclass `weights`, implement the generics, and register the format.
 
 The first 16 bytes of a file are passed to `:detect`; directories receive an empty vector. Formats are tried in registration order. Detection selects a reader; opening validates the input. Load the optional [GGUF](gguf.md) or [Safetensors](safetensors.md) system to register its reader.
 
-[^views]: Views are ordinary tensors over storage the caller owns, so cl-tensor's [foreign storage rules](https://github.com/communal-software/cl-tensor/blob/trunk/docs/design.md) apply.
+[^views]: Views are ordinary tensors over storage the caller owns, so cl-tensor's [foreign storage rules](https://github.com/takeiteasy/cl-tensor/blob/trunk/docs/design.md) apply.

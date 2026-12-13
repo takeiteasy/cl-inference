@@ -129,7 +129,7 @@ A custom method returns `(values prompt segments)`. Each segment is made with `l
 
 | Missing | Tracker |
 |---|---|
-| Variants outside the [pinned text-family coverage](chat-families.md#limitations) | [#38](https://github.com/communal-software/cl-inference/issues/38) |
+| Variants outside the [pinned text-family coverage](chat-families.md#limitations) | [#38](https://github.com/takeiteasy/cl-inference/issues/38) |
 | Semantic prompt injection and textual tool-wrapper imitation | Outside the token-encoding boundary |
 | Running the file's Jinja directly | not planned |
 

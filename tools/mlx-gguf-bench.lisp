@@ -8,7 +8,7 @@
 
 (defpackage #:cl-inference/mlx-gguf/bench
   (:use #:cl)
-  (:local-nicknames (#:local #:cl-inference/local) (#:mlx #:cl-inference/mlx) (#:mx #:cl-mlx)))
+  (:local-nicknames (#:local #:cl-inference/local) (#:mlx #:cl-inference/mlx) (#:mx #:cl-gpu/mlx)))
 (in-package #:cl-inference/mlx-gguf/bench)
 
 (cffi:defcfun ("mlx_get_active_memory" active-memory) :int (bytes :pointer))
@@ -68,7 +68,7 @@
       (when session (local:close-session session))
       (when model (local:close-model model))
       (when weights (local:close-weights weights))
-      (cl-mlx/gpu:clear-kernel-cache))))
+      (cl-gpu/mlx/gpu:clear-kernel-cache))))
 
 (destructuring-bind (path output &optional (count "64") (batch "64"))
     (remove "--" (uiop:command-line-arguments) :test #'equal :count 1)

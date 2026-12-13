@@ -4,7 +4,7 @@
 
 ## Run
 
-Build cl-mlx's native libraries using the [MLX setup](mlx.md#setup), including the custom-kernel bridge, then load the integration:
+Build cl-gpu's MLX native libraries using the [MLX setup](mlx.md#setup), including the custom-kernel bridge, then load the integration:
 
 ```lisp
 (asdf:load-system "cl-inference/mlx-gguf")
@@ -39,7 +39,7 @@ Keep source weights open until the model/backend and its sessions finish. Closin
 
 Projection kernels decode values into registers and use 128 bytes of threadgroup reduction scratch per output workgroup. Prefill and decode remain in the MLX lazy graph. Embeddings materialize only requested rows. Evaluation and final-logit readback follow the [MLX execution contract](mlx.md#execution).[^dispatch]
 
-Custom-kernel specializations belong to the shared [bridge cache](mlx-kernels.md). `cl-mlx/gpu:clear-kernel-cache` explicitly releases cached handles; existing lazy graphs remain valid. Closing a model does not clear caches used by other models.
+Custom-kernel specializations belong to the shared [bridge cache](mlx-kernels.md). `cl-gpu/mlx/gpu:clear-kernel-cache` explicitly releases cached handles; existing lazy graphs remain valid. Closing a model does not clear caches used by other models.
 
 ## Verification
 
@@ -55,7 +55,7 @@ Offline fixtures compare independently decoded blocks, projections, gathered row
 | Capability | Status |
 |---|---|
 | Other packed weight formats | Unsupported; select Q4_0, Q4_K_M, Q6_K or Q8_0 artifacts |
-| Packed-weight reuse across prefill token rows | [#68](https://github.com/communal-software/cl-inference/issues/68) |
+| Packed-weight reuse across prefill token rows | [#68](https://github.com/takeiteasy/cl-inference/issues/68) |
 | Platforms and Lisp runtimes | Verified on macOS Apple Silicon with SBCL |
 | GPU sampling and inference fusion | Outside this integration; sampling uses the existing CPU sampler |
 | Affine quantization extensions | [MLX limitations](mlx.md#limitations) |

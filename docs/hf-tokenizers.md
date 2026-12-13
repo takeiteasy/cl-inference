@@ -38,9 +38,9 @@ Token IDs, Unicode handling and rendered prompts are checked against the pinned 
 
 | Deferred capability | Tracker |
 |---|---|
-| Other HF BPE pipelines | [#64](https://github.com/communal-software/cl-inference/issues/64) |
-| HF SentencePiece pipelines outside pinned TinyLlama/Gemma BPE; original `.model` files and Unigram | [#75](https://github.com/communal-software/cl-inference/issues/75) |
-| Template variants outside the pinned text coverage | [#38](https://github.com/communal-software/cl-inference/issues/38) |
+| Other HF BPE pipelines | [#64](https://github.com/takeiteasy/cl-inference/issues/64) |
+| HF SentencePiece pipelines outside pinned TinyLlama/Gemma BPE; original `.model` files and Unigram | [#75](https://github.com/takeiteasy/cl-inference/issues/75) |
+| Template variants outside the pinned text coverage | [#38](https://github.com/takeiteasy/cl-inference/issues/38) |
 
 Paired inputs and arbitrary Jinja execution are outside this reader's coverage.
 

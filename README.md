@@ -2,7 +2,7 @@
 
 > **Work in progress.** This project is under development; expect missing features and breaking changes.
 
-One `complete` contract for hosted and local LLMs in Common Lisp. `cl-inference/local` runs models in-process on [cl-tensor](https://github.com/communal-software/cl-tensor); its architectures are declared in a Lisp DSL where a similar architecture inherits from an existing one and overrides what differs.
+One `complete` contract for hosted and local LLMs in Common Lisp. `cl-inference/local` runs models in-process on [cl-tensor](https://github.com/takeiteasy/cl-tensor); its architectures are declared in a Lisp DSL where a similar architecture inherits from an existing one and overrides what differs.
 
 ## Support
 
@@ -26,7 +26,7 @@ Real-model CPU inference is verified on SBCL; the HTTP client and CPU fixture su
 - Development: [Design](docs/design.md), [Testing](docs/testing.md), [Model acceptance](docs/acceptance.md), [Limitations](docs/limitations.md)
 - Planning: [Cross-repository roadmap](docs/ROADMAP.md)
 
-Work is tracked at <https://github.com/communal-software/cl-inference/issues>.
+Work is tracked at <https://github.com/takeiteasy/cl-inference/issues>.
 
 ## License
 

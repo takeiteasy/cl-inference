@@ -61,10 +61,10 @@ This includes Qwen2.5's default system text. An explicit system message replaces
 
 ## Limitations
 
-- Coverage is for the pinned text variants. Other source variants and multimodal inputs require separate validation: [template coverage](https://github.com/communal-software/cl-inference/issues/38).
+- Coverage is for the pinned text variants. Other source variants and multimodal inputs require separate validation: [template coverage](https://github.com/takeiteasy/cl-inference/issues/38).
 - Detection uses marker strings; it does not prove arbitrary Jinja programs equivalent.
 - Builtin call history requires string arguments without quotes, backslashes or line breaks, matching the pinned template's unescaped format. Generated builtin calls accept JSON-escaped strings.
-- Function/parameter wrappers do not escape their delimiters. Literal closing wrappers in argument strings are ambiguous; schema types determine scalar decoding, including `None` for nullable values. An `any` parameter uses JSON when valid and literal text otherwise. Numeric-looking strings and nullable literal `None` can lose their original type: [explicit argument codecs](https://github.com/communal-software/cl-inference/issues/56).
+- Function/parameter wrappers do not escape their delimiters. Literal closing wrappers in argument strings are ambiguous; schema types determine scalar decoding, including `None` for nullable values. An `any` parameter uses JSON when valid and literal text otherwise. Numeric-looking strings and nullable literal `None` can lose their original type: [explicit argument codecs](https://github.com/takeiteasy/cl-inference/issues/56).
 - The pinned Hermes template rejects nullable schema types. Reference quirks are retained: Hermes describes array parameters as `list[Union[]]`; R1 Distill Llama omits the closing tool-group marker after the first call in history. These are prompt-reference behaviors, not evidence of model execution support.
 - Template controls cannot be introduced through caller text; semantic prompt injection and textual wrapper imitation remain outside that boundary.
 

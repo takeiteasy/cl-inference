@@ -99,5 +99,5 @@ RSS and macOS footprint account for mappings and device allocations differently.
 
 | Ceiling | Tracker |
 |---|---|
-| Scalar Q8 conversion and full-prefix F32 attention scratch | [#57](https://github.com/communal-software/cl-inference/issues/57) |
-| MLX full-capacity cache writes | [#49](https://github.com/communal-software/cl-inference/issues/49) |
+| Scalar Q8 conversion and full-prefix F32 attention scratch | [#57](https://github.com/takeiteasy/cl-inference/issues/57) |
+| MLX full-capacity cache writes | [#49](https://github.com/takeiteasy/cl-inference/issues/49) |

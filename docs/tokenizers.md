@@ -176,9 +176,9 @@ Byte-level BPE loading signals `tokenizer-error` for a vocabulary that is not by
 
 | Missing | Tracker |
 |---|---|
-| Other GGUF BPE `pre` types | [#61](https://github.com/communal-software/cl-inference/issues/61) |
-| GGUF SentencePiece variants outside pinned Llama/Gemma coverage | [#62](https://github.com/communal-software/cl-inference/issues/62) |
-| Automatic EOS insertion and extra-whitespace normalization | [#65](https://github.com/communal-software/cl-inference/issues/65), [#66](https://github.com/communal-software/cl-inference/issues/66) |
+| Other GGUF BPE `pre` types | [#61](https://github.com/takeiteasy/cl-inference/issues/61) |
+| GGUF SentencePiece variants outside pinned Llama/Gemma coverage | [#62](https://github.com/takeiteasy/cl-inference/issues/62) |
+| Automatic EOS insertion and extra-whitespace normalization | [#65](https://github.com/takeiteasy/cl-inference/issues/65), [#66](https://github.com/takeiteasy/cl-inference/issues/66) |
 | Chat templates | [chat templates](chat-templates.md#limitations) |
 
 [^regex]: The flat standard rules reproduce llama.cpp's `llama3` and `qwen2` patterns, for example `\p{N}{1,3}` and `\s+(?!\S)`, as hand-written scanners. The tests compare both against the patterns run through Python's `regex` module.

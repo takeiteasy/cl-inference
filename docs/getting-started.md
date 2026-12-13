@@ -8,9 +8,9 @@ Use SBCL for local inference. Install Quicklisp, Git and CMake, then put these c
 
 ```sh
 mkdir -p ~/common-lisp
-git clone https://github.com/communal-software/trivial-simd ~/common-lisp/trivial-simd
-git clone https://github.com/communal-software/cl-tensor ~/common-lisp/cl-tensor
-git clone https://github.com/communal-software/cl-inference ~/common-lisp/cl-inference
+git clone https://github.com/takeiteasy/trivial-simd ~/common-lisp/trivial-simd
+git clone https://github.com/takeiteasy/cl-tensor ~/common-lisp/cl-tensor
+git clone https://github.com/takeiteasy/cl-inference ~/common-lisp/cl-inference
 cmake -S ~/common-lisp/trivial-simd -B ~/common-lisp/trivial-simd/build -DCMAKE_BUILD_TYPE=Release
 cmake --build ~/common-lisp/trivial-simd/build -j8
 ```
@@ -62,4 +62,4 @@ Continue with [Examples](examples.md), [Local backend](local-backend.md), or [Ar
 Local inference is verified on SBCL. Other restrictions are listed in [Support](support.md#limitations).
 
 [^kernels]: `cl-inference` contains Lisp runtime code; native CPU kernels live in `trivial-simd`. Its library loads when present at startup, so restart Lisp after building it.
-[^dependencies]: Use `cl-tensor` revision [4c0bb8f](https://github.com/communal-software/cl-tensor/commit/4c0bb8f) or later for mixed F32/F16/BF16 matmul, and `trivial-simd` revision [04f5ff4](https://github.com/communal-software/trivial-simd/commit/04f5ff4fbf1475ef3d60c227384f685896d8b89f) or later for `encoded-matmul-native-p`. The clone commands use current trunk.
+[^dependencies]: Use `cl-tensor` revision [4c0bb8f](https://github.com/takeiteasy/cl-tensor/commit/4c0bb8f) or later for mixed F32/F16/BF16 matmul, and `trivial-simd` revision [04f5ff4](https://github.com/takeiteasy/trivial-simd/commit/04f5ff4fbf1475ef3d60c227384f685896d8b89f) or later for `encoded-matmul-native-p`. The clone commands use current trunk.

@@ -93,7 +93,7 @@ The offline `cl-inference/mlx/tests` suite covers Llama and Qwen3 F32/F16/BF16, 
 
 | Deferred verification | Tracker |
 |---|---|
-| Additional quantization formats | [#50](https://github.com/communal-software/cl-inference/issues/50) |
+| Additional quantization formats | [#50](https://github.com/takeiteasy/cl-inference/issues/50) |
 
 [^manifest]: Regenerating oracles does not update trusted hashes. Maintainers use the oracle command with `--manifest tools/mlx-reference-manifest.json` to update one case, review the resulting hashes and provenance, then run strict acceptance. Dependency versions are checked before generation. File hashes are cached only within an acceptance run.
 

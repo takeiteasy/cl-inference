@@ -31,7 +31,7 @@ Raw CSVs use the `2026-10-16-mlx-gguf-<model>.csv` prefix in [benchmark-runs](be
 
 ## Limitations
 
-Prefill streams packed rows independently for each token. Sharing packed tiles across token rows is tracked by [#68](https://github.com/communal-software/cl-inference/issues/68).
+Prefill streams packed rows independently for each token. Sharing packed tiles across token rows is tracked by [#68](https://github.com/takeiteasy/cl-inference/issues/68).
 
 These measurements describe one machine and prompt length. They establish packed storage and bounded dequantization memory; they do not establish a speedup over another backend or predict long-context performance. GPU sampling, attention fusion and cache-update tuning are separate work.
 

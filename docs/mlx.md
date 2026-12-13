@@ -1,14 +1,10 @@
 # MLX backend
 
-`cl-inference/mlx` runs local Llama, Qwen3 and Gemma 3 models on Apple Silicon through [cl-mlx](https://github.com/communal-software/cl-mlx). It uses the same request, reply and streaming contract as the other backends.
+`cl-inference/mlx` runs local Llama, Qwen3 and Gemma 3 models on Apple Silicon through [cl-gpu/mlx](https://github.com/takeiteasy/cl-gpu). It uses the same request, reply and streaming contract as the other backends.
 
 ## Setup
 
-Build cl-mlx's native libraries with its [installation instructions](https://github.com/communal-software/cl-mlx/blob/trunk/docs/install.md), then load the optional system:
-
-Gemma execution requires [cl-mlx `213e843`](https://github.com/communal-software/cl-mlx/commit/213e843)'s native `gelu` binding and a rebuilt native shim.
-
-Q8 cache support requires the [symmetric Q8 bindings and finite reconstruction](https://github.com/communal-software/cl-mlx/commit/e9d7d40) and a rebuilt native shim.
+Build cl-gpu's MLX native libraries with its [installation instructions](https://github.com/takeiteasy/cl-gpu/blob/trunk/docs/mlx.md#installation), then load the optional system:
 
 ```lisp
 (asdf:load-system "cl-inference/mlx")
@@ -57,15 +53,15 @@ The [acceptance instructions](mlx-acceptance.md) describe the pinned reference a
 
 ## Custom kernels
 
-The optional `cl-mlx/gpu` system runs cl-gpu DSL kernels as lazy MLX operations. [Custom kernel integration](mlx-kernels.md) covers loading, generated wrappers and the runnable example.
+The optional `cl-gpu/mlx/gpu` system runs cl-gpu DSL kernels as lazy MLX operations. [Custom kernel integration](mlx-kernels.md) covers loading, generated wrappers and the runnable example.
 
 ## Limitations
 
 | Deferred capability | Tracker |
 |---|---|
-| Cache updates avoiding full-capacity memory traffic | [#49](https://github.com/communal-software/cl-inference/issues/49) |
-| Q8 conversion speed and full-prefix attention scratch | [#57](https://github.com/communal-software/cl-inference/issues/57) |
-| Additional quantization widths and modes | [#50](https://github.com/communal-software/cl-inference/issues/50) |
+| Cache updates avoiding full-capacity memory traffic | [#49](https://github.com/takeiteasy/cl-inference/issues/49) |
+| Q8 conversion speed and full-prefix attention scratch | [#57](https://github.com/takeiteasy/cl-inference/issues/57) |
+| Additional quantization widths and modes | [#50](https://github.com/takeiteasy/cl-inference/issues/50) |
 | GPU sampling and inference fusion | [Custom kernel limitations](mlx-kernels.md#limitations) |
 | Other HF tokenizer pipelines and templates | [HF limitations](hf-tokenizers.md#limitations) |
 

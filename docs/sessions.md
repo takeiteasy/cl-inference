@@ -89,7 +89,7 @@ A stop id is neither returned nor cached. When the context fills, `generate` end
 
 | Missing | Tracker |
 |---|---|
-| Bulk copy of new keys and values into the cache | [#39](https://github.com/communal-software/cl-inference/issues/39) |
-| Q8 conversion speed and full-prefix attention scratch | [#57](https://github.com/communal-software/cl-inference/issues/57) |
+| Bulk copy of new keys and values into the cache | [#39](https://github.com/takeiteasy/cl-inference/issues/39) |
+| Q8 conversion speed and full-prefix attention scratch | [#57](https://github.com/takeiteasy/cl-inference/issues/57) |
 
 [^sampler]: A stop id is checked on the sampler's choice, so a sampler that returns one ends the turn.

@@ -51,7 +51,7 @@ See [cache acceptance](cache-acceptance.md) for pinned inputs, quality checks an
 
 | Ceiling | Tracker |
 |---|---|
-| CPU scalar conversion and full-prefix F32 attention scratch; Q8 can be slower than F32 | [#57](https://github.com/communal-software/cl-inference/issues/57) |
-| MLX cache writes copy full-capacity arrays | [#49](https://github.com/communal-software/cl-inference/issues/49) |
+| CPU scalar conversion and full-prefix F32 attention scratch; Q8 can be slower than F32 | [#57](https://github.com/takeiteasy/cl-inference/issues/57) |
+| MLX cache writes copy full-capacity arrays | [#49](https://github.com/takeiteasy/cl-inference/issues/49) |
 
 [^codec]: K and V use independent groups along each token/head's final axis, after positional transforms. Each group stores signed bytes in `[-127,127]` with F32 scale `max(abs(group))/127`, rounded to nearest with ties to even. Zero groups use scale one and zero bytes. Nonzero scales have a minimum of the smallest normal F32 value; reconstruction saturates at finite F32 extrema. Non-finite input signals an error. This is a cache encoding, separate from GGUF Q8_0's F16 scales.

@@ -75,7 +75,7 @@ The file is unmapped again when any check fails.
 
 | Missing | Tracker |
 |---|---|
-| Windows and BSD mapping | [#20](https://github.com/communal-software/cl-inference/issues/20), [#21](https://github.com/communal-software/cl-inference/issues/21) |
+| Windows and BSD mapping | [#20](https://github.com/takeiteasy/cl-inference/issues/20), [#21](https://github.com/takeiteasy/cl-inference/issues/21) |
 | Split (multi-file) GGUF | not planned |
 
 [^mmap]: `PROT_READ|PROT_WRITE` with `MAP_PRIVATE`, because cl-tensor treats foreign views as writable. The header is parsed straight from the mapping with bounds-checked reads. The file is not read through a stream.

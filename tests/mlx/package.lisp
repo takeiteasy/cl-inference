@@ -1,7 +1,7 @@
 (defpackage #:cl-inference/mlx/tests
   (:use #:cl #:fiveam)
   (:local-nicknames (#:local #:cl-inference/local) (#:mlx #:cl-inference/mlx)
-                    (#:mx #:cl-mlx) (#:ct #:cl-tensor) (#:ci #:cl-inference)
+                    (#:mx #:cl-gpu/mlx) (#:ct #:cl-tensor) (#:ci #:cl-inference)
                     (#:f #:cl-inference/local/tests) (#:st #:cl-inference/safetensors)
                     (#:bt #:bordeaux-threads-2))
   (:export #:run-tests #:run-acceptance))

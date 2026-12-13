@@ -96,4 +96,4 @@ Every backend turn emits one closing `:done` when a sink is supplied. Its reason
 
 | Missing | Tracker |
 |---|---|
-| Q8 conversion speed and full-prefix attention scratch | [#57](https://github.com/communal-software/cl-inference/issues/57) |
+| Q8 conversion speed and full-prefix attention scratch | [#57](https://github.com/takeiteasy/cl-inference/issues/57) |

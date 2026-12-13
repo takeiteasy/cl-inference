@@ -22,7 +22,7 @@ def main():
                 'hardware': subprocess.check_output(['sysctl', '-n', 'machdep.cpu.brand_string'], text=True).strip(),
                 'os': platform.platform(), 'tokens': args.tokens, 'batch': args.batch, 'cases': {}}
     metadata['dependencies'] = {}
-    for name in ['cl-mlx', 'cl-gpu']:
+    for name in ['cl-gpu']:
         repository = ROOT.parent / name
         if (repository / '.git').exists():
             metadata['dependencies'][name] = {

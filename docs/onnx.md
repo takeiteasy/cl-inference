@@ -1,10 +1,10 @@
 # ONNX backend
 
-`cl-inference/onnx` runs a local ONNX decoder through [cl-onnx](https://github.com/communal-software/cl-onnx) and the existing [client contract](client.md). The verified model is SmolLM2 135M Instruct FP32 on CPU, using SBCL on macOS ARM64.
+`cl-inference/onnx` runs a local ONNX decoder through [cl-gpu/onnx](https://github.com/takeiteasy/cl-gpu) and the existing [client contract](client.md). The verified model is SmolLM2 135M Instruct FP32 on CPU, using SBCL on macOS ARM64.
 
 ## Setup and loading
 
-Build cl-onnx's C bridge against ONNX Runtime 1.31.0 and register its ASDF system as described in its [installation guide](https://github.com/communal-software/cl-onnx/blob/trunk/docs/install.md). This repository contains only Lisp integration code; Python is used only for development references and fixture preparation.
+Build cl-gpu's ONNX C bridge against ONNX Runtime 1.31.0 and register its ASDF system as described in its [installation guide](https://github.com/takeiteasy/cl-gpu/blob/trunk/docs/onnx.md#installation). This repository contains only Lisp integration code; Python is used only for development references and fixture preparation.
 
 ```lisp
 (asdf:load-system "cl-inference/onnx")
@@ -54,7 +54,7 @@ Loading validates this signature against the HF dimensions, tokenizer vocabulary
 
 | Missing | Tracker |
 |---|---|
-| Additional exports/dtypes, accelerators, cross-request cache reuse, concurrent per-call policy and tools | [#72](https://github.com/communal-software/cl-inference/issues/72) |
+| Additional exports/dtypes, accelerators, cross-request cache reuse, concurrent per-call policy and tools | [#72](https://github.com/takeiteasy/cl-inference/issues/72) |
 
 [^tokenizer]: The tokenizer applies individual digit splitting followed by GPT-2 byte-level BPE. Sparse byte tokens are handled like the pinned Hugging Face tokenizer: an absent byte token is dropped and separates BPE spans. Acceptance includes control bytes, Unicode and mixed-case contractions.
 

@@ -108,7 +108,7 @@ Specialise `block-forward`, including with `:around`, to observe or change a blo
 
 | Missing | Tracker |
 |---|---|
-| Q8_0 matmul over many activation rows is slower than dequantized tiles through BLAS | [#41](https://github.com/communal-software/cl-inference/issues/41) |
+| Q8_0 matmul over many activation rows is slower than dequantized tiles through BLAS | [#41](https://github.com/takeiteasy/cl-inference/issues/41) |
 
 [^tiles]: Scratch contains at most `min(256, output-rows) × input-columns` F32 weights. Contiguous tiles use `trivial-simd:convert!`; strided tiles use `nd-convert!`. Contiguous mapped conversion, including `ct:astype`, uses the packed converter without a full input snapshot. Arbitrary layouts on the encoded path may require an encoded layout copy in cl-tensor.
 

@@ -4,7 +4,7 @@ Strict acceptance verifies the pinned SmolLM2 135M FP32 graph against independen
 
 ## Prepare
 
-Install/build [cl-onnx](onnx.md#setup-and-loading), then:
+Install/build [cl-gpu/onnx](onnx.md#setup-and-loading), then:
 
 ```sh
 uv run --with-requirements tools/onnx-reference-requirements.txt python tools/onnx-reference.py --download
@@ -34,7 +34,7 @@ Three chats cover default and explicit system messages, multiple turns, Unicode 
 Acceptance checks the manifest, model sidecars, graph, runtime and oracle hashes. Missing oracle data skips ordinary runs and fails strict runs. Native and backend offline fixtures run without these large reference assets:
 
 ```lisp
-(asdf:test-system "cl-onnx")
+(asdf:test-system "cl-gpu/onnx")
 (asdf:test-system "cl-inference/onnx")
 ```
 
@@ -44,4 +44,4 @@ Regenerate the tiny backend fixtures with `uv run --with onnx==1.20.1 python too
 
 | Unverified coverage | Tracker |
 |---|---|
-| Other model/export, precision and execution-provider combinations | [#72](https://github.com/communal-software/cl-inference/issues/72) |
+| Other model/export, precision and execution-provider combinations | [#72](https://github.com/takeiteasy/cl-inference/issues/72) |

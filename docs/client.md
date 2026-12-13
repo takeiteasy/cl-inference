@@ -186,9 +186,9 @@ actions when they finish, so a token can be reused across calls until cancelled.
 
 | Missing | Tracker |
 |---|---|
-| One watcher thread per call | [#26](https://github.com/communal-software/cl-inference/issues/26) |
-| `json-get` is O(n²) on large objects | [#25](https://github.com/communal-software/cl-inference/issues/25) |
-| usocket connect-refusal workaround | [#27](https://github.com/communal-software/cl-inference/issues/27) |
+| One watcher thread per call | [#26](https://github.com/takeiteasy/cl-inference/issues/26) |
+| `json-get` is O(n²) on large objects | [#25](https://github.com/takeiteasy/cl-inference/issues/25) |
+| usocket connect-refusal workaround | [#27](https://github.com/takeiteasy/cl-inference/issues/27) |
 
 [^retry]: `retry-after` is milliseconds, read from `retry-after-ms`, else `Retry-After` as seconds or an HTTP date.
 [^sink]: Deltas are delivered inside the deadline, so a sink blocked on one is unwound when the deadline passes. The closing `:done` is delivered under its own bound, `*sink-grace*` seconds (default 5). During socket acquisition, cancellation and deadline unwinding wait until the socket is recorded for cleanup or connect fails; the connect timeout is `:timeout` rounded up to whole seconds, with a one-second minimum. The deadline is a watcher thread that shuts the socket down and interrupts the calling thread out of the exchange.

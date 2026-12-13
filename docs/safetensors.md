@@ -72,7 +72,7 @@ Malformed files signal `safetensors-error`, a `weights-error` subclass. Validati
 |---|---|
 | Broader HF pipelines and templates; additional MLX formats | [HF limitations](hf-tokenizers.md#limitations), [MLX limitations](mlx.md#limitations) |
 | Additional RoPE modes and encodings | Outside the documented coverage |
-| Windows mapping; BSD verification | [#20](https://github.com/communal-software/cl-inference/issues/20), [#21](https://github.com/communal-software/cl-inference/issues/21) |
+| Windows mapping; BSD verification | [#20](https://github.com/takeiteasy/cl-inference/issues/20), [#21](https://github.com/takeiteasy/cl-inference/issues/21) |
 
 [^mapping]: The optional internal `cl-inference/mapping` system shares POSIX `mmap` helpers with GGUF. Zero-copy typed access assumes a little-endian host.
 [^rope]: Llama 3 frequency scaling follows [Transformers' reference implementation](https://github.com/huggingface/transformers/blob/v4.51.3/src/transformers/modeling_rope_utils.py). Header layout and payload validation follow the [Safetensors specification](https://github.com/safetensors/safetensors/blob/main/README.md).

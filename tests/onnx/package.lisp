@@ -1,7 +1,7 @@
 (defpackage #:cl-inference/onnx/tests
   (:use #:cl #:fiveam)
   (:local-nicknames (#:ci #:cl-inference) (#:local #:cl-inference/local)
-                    (#:onnx #:cl-inference/onnx) (#:ox #:cl-onnx)
+                    (#:onnx #:cl-inference/onnx) (#:ox #:cl-gpu/onnx)
                     (#:hf #:cl-inference/hf) (#:ct #:cl-tensor) (#:bt #:bordeaux-threads-2))
   (:export #:run-tests #:run-acceptance))
 (in-package #:cl-inference/onnx/tests)

@@ -32,7 +32,7 @@ Architectures are declared with `define-architecture`, a CLOS-backed macro. A ch
   (:format :gguf (:arch "qwen3") (:rope-pairing :neox)))
 ```
 
-The CPU engine uses cl-tensor and trivial-simd. Its native kernels, such as Q8_0 matmul, live in trivial-simd. The optional MLX backend uses native MLX operations through the separate cl-mlx bindings.
+The CPU engine uses cl-tensor and trivial-simd. Its native kernels, such as Q8_0 matmul, live in trivial-simd. The optional MLX backend uses native MLX operations through the separate cl-gpu/mlx bindings.
 
 ## Tokenizers
 

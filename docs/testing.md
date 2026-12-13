@@ -116,7 +116,7 @@ Half-precision fixtures check executor-bound single-row dispatch, directly reada
 
 ## MLX
 
-After building cl-mlx, `asdf:test-system "cl-inference/mlx"` runs native model, client and acceptance-harness fixtures. `asdf:test-system "cl-inference/mlx/acceptance"` compares real Llama and Qwen models with a pinned Python MLX oracle. Set `CL_INFERENCE_MLX_ACCEPTANCE_STRICT=1` to require every reference input and case; absent inputs skip in ordinary runs, while hash mismatches fail. See [MLX acceptance](mlx-acceptance.md) for setup and numerical bounds.
+After building cl-gpu's MLX native libraries, `asdf:test-system "cl-inference/mlx"` runs native model, client and acceptance-harness fixtures. `asdf:test-system "cl-inference/mlx/acceptance"` compares real Llama and Qwen models with a pinned Python MLX oracle. Set `CL_INFERENCE_MLX_ACCEPTANCE_STRICT=1` to require every reference input and case; absent inputs skip in ordinary runs, while hash mismatches fail. See [MLX acceptance](mlx-acceptance.md) for setup and numerical bounds.
 
 Reference-preparation family selection has offline Python tests:
 
@@ -132,7 +132,7 @@ Packed GGUF/MLX fixtures use `asdf:test-system "cl-inference/mlx-gguf"`. [GGUF/M
 
 ## ONNX
 
-`asdf:test-system "cl-inference/onnx"` runs tiny decoder fixtures offline after [cl-onnx setup](onnx.md#setup-and-loading). It covers client behavior, K/V continuation, cancellation/deadlines during native execution, serialized waiting, recovery and malformed packages. `cl-onnx` has its own native binding suite.
+`asdf:test-system "cl-inference/onnx"` runs tiny decoder fixtures offline after [cl-gpu/onnx setup](onnx.md#setup-and-loading). It covers client behavior, K/V continuation, cancellation/deadlines during native execution, serialized waiting, recovery and malformed packages. `cl-gpu/onnx` has its own native binding suite.
 
 [ONNX acceptance](onnx-acceptance.md) verifies SmolLM2 135M FP32 against pinned ONNX Runtime and Hugging Face references. `CL_INFERENCE_ONNX_ACCEPTANCE_STRICT=1` requires all assets; skips do not establish acceptance.
 

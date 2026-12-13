@@ -1,6 +1,6 @@
 # CPU inference hotspots
 
-Encoded matrix multiplication dominates Qwen decode samples. The generic-copy profile also identifies prefill copying and allocation costs. [Bulk-copy measurements](https://github.com/communal-software/cl-tensor/blob/trunk/docs/copy-performance.md) report median paired prefill time reductions of 33.5% for F16 and 20.0% for Q8_0. The [SIMD comparison](simd-inference-performance.md) separately measures the strided primitive integration.
+Encoded matrix multiplication dominates Qwen decode samples. The generic-copy profile also identifies prefill copying and allocation costs. [Bulk-copy measurements](https://github.com/takeiteasy/cl-tensor/blob/trunk/docs/copy-performance.md) report median paired prefill time reductions of 33.5% for F16 and 20.0% for Q8_0. The [SIMD comparison](simd-inference-performance.md) separately measures the strided primitive integration.
 
 ## Sampled costs
 
@@ -17,7 +17,7 @@ Inclusive traversal costs contain copying and child calls; they overlap other en
 
 ## Next measurements
 
-1. Attribute weight conversion and loading costs within encoded matrix kernels. The [ARM64 wider-tile experiment](https://github.com/communal-software/trivial-simd/blob/trunk/docs/encoded-decode-tiles.md) does not establish a Qwen improvement; the four-output kernel remains selected. The [conversion-mode experiment](https://github.com/communal-software/trivial-simd/blob/trunk/docs/encoded-format-specialization.md) measures a modest native-F16 Qwen decode gain, but the runtime remains unchanged pending cross-model validation. Compare complete decode calls before selecting another kernel change.
+1. Attribute weight conversion and loading costs within encoded matrix kernels. The [ARM64 wider-tile experiment](https://github.com/takeiteasy/trivial-simd/blob/trunk/docs/encoded-decode-tiles.md) does not establish a Qwen improvement; the four-output kernel remains selected. The [conversion-mode experiment](https://github.com/takeiteasy/trivial-simd/blob/trunk/docs/encoded-format-specialization.md) measures a modest native-F16 Qwen decode gain, but the runtime remains unchanged pending cross-model validation. Compare complete decode calls before selecting another kernel change.
 2. Attribute remaining copying and allocation after the bulk-copy path. The generic-copy profile records 18–28% inclusive traversal samples; reusable scratch requires separate ownership and layout validation.
 
 The table describes the generic-copy runtime identified in the archived metadata. Bulk-copy results use a separate alternating-process comparison; the remaining candidates require further measurements.
@@ -32,7 +32,7 @@ SBCL CPU sampling requests a 2 ms interval over repeated inference calls for at 
 
 ## Limitations
 
-The native-F16 specialization candidate needs a valid Llama comparison with enough free memory before admission: [cross-model validation](https://github.com/communal-software/trivial-simd/issues/87).
+The native-F16 specialization candidate needs a valid Llama comparison with enough free memory before admission: [cross-model validation](https://github.com/takeiteasy/trivial-simd/issues/87).
 
 
 This is a single Apple M1 with 8 GB RAM, macOS 15.7.5 and SBCL 2.6.8. Existing swap usage is about 5.5 GiB. Two unrelated CPU-bound jobs remain active. These are exploratory hotspot samples, not controlled throughput comparisons.

@@ -75,9 +75,9 @@ The generator verifies model/template hashes and the reference revision. It comp
 
 | Boundary | Tracker |
 |---|---|
-| Full-capacity KV storage and full-prefix scoring in local layers | [#70](https://github.com/communal-software/cl-inference/issues/70) |
+| Full-capacity KV storage and full-prefix scoring in local layers | [#70](https://github.com/takeiteasy/cl-inference/issues/70) |
 | Gemma affine quantization and other GGUF variants | Outside the verified routes |
-| Gemma 4 family | [#69](https://github.com/communal-software/cl-inference/issues/69) |
+| Gemma 4 family | [#69](https://github.com/takeiteasy/cl-inference/issues/69) |
 | Other Gemma 3 sizes, weight variants, tools and modalities | Outside the verified model and text contract |
 
 [^norms]: GGUF conversion incorporates Gemma's `1 + weight` RMSNorm convention. GGUF runtime normalization uses stored weights directly. HF binding adds the offset once to model-owned norm vectors; the tied LM head shares embedding weights. The GGUF loader rejects unsupported logit softcapping and RoPE settings.

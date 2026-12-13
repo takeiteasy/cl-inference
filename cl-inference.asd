@@ -152,7 +152,7 @@
 (asdf:defsystem "cl-inference/mlx"
   :description "Apple Silicon inference on lazy MLX arrays"
   :license "GPL-3.0-only"
-  :depends-on ("cl-inference/safetensors" "cl-mlx")
+  :depends-on ("cl-inference/safetensors" "cl-gpu/mlx")
   :serial t
   :components ((:file "mlx/package") (:file "mlx/model") (:file "mlx/backend"))
   :in-order-to ((asdf:test-op (asdf:test-op "cl-inference/mlx/tests"))))
@@ -180,7 +180,7 @@
 (asdf:defsystem "cl-inference/mlx-gguf"
   :description "Packed GGUF inference in MLX lazy graphs"
   :license "GPL-3.0-only"
-  :depends-on ("cl-inference/mlx" "cl-inference/gguf" "cl-mlx/gpu")
+  :depends-on ("cl-inference/mlx" "cl-inference/gguf" "cl-gpu/mlx/gpu")
   :serial t
   :components ((:file "mlx/gguf/kernels") (:file "mlx/gguf/weights"))
   :in-order-to ((asdf:test-op (asdf:test-op "cl-inference/mlx-gguf/tests"))))
@@ -206,9 +206,9 @@
                (error "cl-inference/mlx-gguf acceptance failed"))))
 
 (asdf:defsystem "cl-inference/onnx"
-  :description "Local ONNX decoder inference through cl-onnx"
+  :description "Local ONNX decoder inference through cl-gpu/onnx"
   :license "GPL-3.0-only"
-  :depends-on ("cl-inference/hf" "cl-onnx")
+  :depends-on ("cl-inference/hf" "cl-gpu/onnx")
   :serial t
   :components ((:file "onnx/package") (:file "onnx/model") (:file "onnx/backend"))
   :in-order-to ((asdf:test-op (asdf:test-op "cl-inference/onnx/tests"))))
