@@ -1,6 +1,10 @@
 # cl-inference
 
+> [!WARNING]
 > **Work in progress.** This project is under development; expect missing features and breaking changes.
+
+> [!NOTE]
+> This project was made largely or entirely with AI.
 
 One `complete` contract for hosted and local LLMs in Common Lisp. `cl-inference/local` runs models in-process on [cl-tensor](https://github.com/takeiteasy/cl-tensor); its architectures are declared in a Lisp DSL where a similar architecture inherits from an existing one and overrides what differs.
 
